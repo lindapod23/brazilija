@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <title>Brazīlija</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .team-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .team-button {
+      background-color: white;
+      border: 2px solid #ccc;
+      padding: 20px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 200px;
+      font-weight: bold;
+    }
+
+    .red { color: red; }
+    .blue { color: blue; }
+    .green { color: green; }
+    .yellow { color: goldenrod; }
+
+    .clue {
+      margin-top: 40px;
+      font-size: 20px;
+      white-space: pre-line;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      display: none;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Brazīlija</h1>
+
+  <div class="team-buttons">
+    <div class="team-button red" onclick="showClue('red')">Sarkanā komanda</div>
+    <div class="team-button blue" onclick="showClue('blue')">Zilā komanda</div>
+    <div class="team-button green" onclick="showClue('green')">Zaļā komanda</div>
+    <div class="team-button yellow" onclick="showClue('yellow')">Dzeltenā komanda</div>
+  </div>
+
+  <div id="clue" class="clue"></div>
+
+  <script>
+    function showClue(team) {
+      const clues = {
+        red: "Norādes – Griezies atpakaļ un dodies tur, kur sāki ceļojumu…",
+        blue: `Kur skanēja balsis un koru skaņas,
+Tur Cimzes gars vēl joprojām mājo.
+Ar notīm un dziesmām un skatītāju rindām,
+Nākamo pavedienu meklē, kur skatuve gaida.`,
+        green: `Es stāstu caur seniem sienu rakstiem,
+Caur smilšu sienām un tumsas čukstiem.
+Te sikspārņu mājas un cilvēku pēdas,
+Te tu atradīsi savu ceļu tālāk.`,
+        yellow: `Es stāstu caur seniem sienu rakstiem,
+Caur smilšu sienām un tumsas čukstiem.
+Te sikspārņu mājas un cilvēku pēdas,
+Te tu atradīsi savu ceļu tālāk.`
+      };
+
+      const clueBox = document.getElementById('clue');
+      clueBox.innerText = clues[team];
+      clueBox.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
